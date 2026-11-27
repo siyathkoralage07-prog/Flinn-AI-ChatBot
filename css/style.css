@@ -143,7 +143,7 @@ body {
 }
 
 .sidebar.collapsed {
-    width: 72px;
+    width: 70px;
 }
 
 .sidebar.collapsed .nav-label {
@@ -152,10 +152,132 @@ body {
 
 .icon-btn:hover {
     background: rgba(30, 58, 46, 0.72);
-    transform: scale(1.04);
+    transform: scale(1.05);
 }
 
 .new-chat-btn:hover {
     opacity: 0.92;
     transform: translateY(-1px);
+}
+
+.glass-pill {
+    background: rgba(20, 38, 30, 0.58);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+    border-radius: 999px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+}
+
+.brand-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+}
+
+.flinn-svg-sm {
+    width: 24px;
+    height: 24px;
+    color: #4ade80;
+    filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.45));
+}
+
+.brand-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #4ade80;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+}
+
+.status-badge.thinking .status-dot {
+    animation: pulseDot 0.9s infinite alternate;
+}
+
+@keyframes pulseDot {
+    from { opacity: 0.3; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+.theme-toggle {
+    width: 64px;
+    height: 34px;
+    padding: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #10b981;
+    color: #052e16;
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.light-mode {
+    background: radial-gradient(circle at 80% 10%, #d1fae5 0%, #ecfdf5 50%, #f3faf7 100%);
+    color: #064e3b;
+}
+
+body.light-mode .glass-panel,
+body.light-mode .glass-pill {
+    background: rgba(255, 255, 255, 0.75);
+    border-color: rgba(16, 185, 129, 0.28);
+}
+
+body.light-mode .icon-btn,
+body.light-mode .input-dock textarea {
+    color: #064e3b;
+}
+
+body.light-mode .new-chat-btn,
+body.light-mode .send-btn,
+body.light-mode .toggle-thumb {
+    background: #34d399;
+    color: #064e3b;
+}
+
+body.light-mode .flinn-svg-sm {
+    color: #16a34a;
+}
+
+body.light-mode .status-badge {
+    background: rgba(52, 211, 153, 0.22);
+    color: #065f46;
+}
+
+body.light-mode .status-dot {
+    background: #16a34a;
+}
+
+body.light-mode .toggle-thumb {
+    transform: translateX(30px);
 }

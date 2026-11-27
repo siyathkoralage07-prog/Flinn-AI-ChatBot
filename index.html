@@ -23,6 +23,28 @@
         </aside>
 
         <main class="main-area">
+            <header class="topbar">
+                <div class="brand-pill glass-pill">
+                    <svg class="flinn-svg-sm" viewBox="0 0 64 64" fill="none">
+                        <path d="M32 10C19.85 10 10 19.85 10 32V49C10 52.5 14 54.5 16.8 52.3L22 48.2C24.5 46.2 28 46.2 30.5 48.2L32 49.4L33.5 48.2C36 46.2 39.5 46.2 42 48.2L47.2 52.3C50 54.5 54 52.5 54 49V32C54 19.85 44.15 10 32 10Z" fill="currentColor"/>
+                        <circle cx="25" cy="30" r="3" fill="#0d1410"/>
+                        <circle cx="39" cy="30" r="3" fill="#0d1410"/>
+                        <path d="M28 36C29.5 38 34.5 38 36 36" stroke="#0d1410" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand-title">Flinn</span>
+                    <span class="status-badge" id="statusBadge">
+                        <span class="status-dot"></span>
+                        <span id="statusText">Ready</span>
+                    </span>
+                </div>
+
+                <!-- Liquid Glass Theme Switch -->
+                <button class="theme-toggle glass-pill" id="btnThemeToggle" title="Switch Theme">
+                    <span class="toggle-thumb">
+                        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                    </span>
+                </button>
+            </header>
             <section class="chat-viewport" id="chatViewport">
                 <div class="messages-container" id="messagesContainer"></div>
             </section>
@@ -37,6 +59,7 @@
             </footer>
         </main>
     </div>
+
 
     <script src="https://cdn.jsdelivr.net/npm/marked@4.0.10/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js"></script>
