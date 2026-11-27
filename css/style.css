@@ -234,7 +234,7 @@ body {
 }
 
 /* =========================================================
-   the chat bubble area, the copy chat button  and low-key chat bubble animation 
+   the chat bubble area(viewport), the copy chat button  and low-key chat bubble animation 
    ========================================================= */
 .chat-viewport {
     flex: 1;
@@ -335,6 +335,87 @@ body {
 @keyframes fadeSlideUp {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-screen {
+    margin: auto;
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+    animation: fadeSlideUp 0.4s ease;
+}
+
+.flinn-hero-glow {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 16px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(24, 48, 38, 0.72), rgba(12, 26, 20, 0.58));
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    border-right: 1px solid rgba(110, 231, 183, 0.14);
+    border-bottom: 1px solid rgba(110, 231, 183, 0.14);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.28);
+}
+
+.flinn-svg-lg {
+    width: 48px;
+    height: 48px;
+    color: #4ade80;
+    filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.6));
+}
+
+.welcome-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.welcome-sub {
+    color: rgba(236, 253, 245, 0.65);
+    margin-bottom: 26px;
+    font-size: 0.95rem;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    text-align: left;
+}
+
+.quick-card {
+    padding: 14px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ecfdf5;
+    cursor: pointer;
+}
+
+.quick-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(52, 211, 153, 0.45);
+}
+
+.quick-card i {
+    font-size: 1.25rem;
+    color: #4ade80;
+}
+
+.quick-card strong {
+    display: block;
+    font-size: 0.92rem;
+    margin-bottom: 2px;
+}
+
+.quick-card span {
+    font-size: 0.78rem;
+    color: rgba(236, 253, 245, 0.6);
 }
 
 /* =========================================================
@@ -465,4 +546,24 @@ body.light-mode .msg-row.bot .msg-bubble {
 
 body.light-mode .copy-btn {
     color: rgba(5, 46, 22, 0.6);
+}
+
+body.light-mode .flinn-hero-glow {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(236, 253, 245, 0.7));
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.18);
+}
+
+body.light-mode .flinn-svg-lg,
+body.light-mode .quick-card i {
+    color: #16a34a;
+}
+
+body.light-mode .welcome-sub,
+body.light-mode .quick-card span {
+    color: rgba(6, 78, 59, 0.65);
+}
+
+body.light-mode .quick-card {
+    color: #064e3b;
 }

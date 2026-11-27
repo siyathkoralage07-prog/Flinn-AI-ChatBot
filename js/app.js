@@ -14,6 +14,8 @@ function btnSendMessageOnAction() {
 
     const myHeaders = new Headers();
     myHeaders.append("Content-Type", "application/json");
+    // Replace 'YOUR_API_KEY' with your actual API key. Make sure to keep it secure and do not expose it in client-side code for production.
+    myHeaders.append("Authorization", "Bearer YOUR_API_KEY");
 
     const raw = JSON.stringify({
         "contents": [
@@ -70,6 +72,7 @@ const messagesContainer = document.getElementById("messagesContainer");
 const txtUserInput = document.getElementById("txtUserInput");
 const btnSend = document.getElementById("btnSend");
 const btnNewChat = document.getElementById("btnNewChat");
+const welcomeScreen = document.getElementById("welcomeScreen");
 
 /* =========================================================
    side-bar handling section
@@ -111,6 +114,7 @@ applySavedTheme();
    messaging section : for chatbot responses and user input bubbles
    ========================================================= */
 function appendMessage(text, sender) {
+    welcomeScreen.style.display = "none";
     const row = document.createElement("div");
     row.className = "msg-row " + sender;
 
@@ -155,7 +159,20 @@ function handleEnterKey(event) {
 function startNewChat() {
     messagesContainer.innerHTML = "";
     txtUserInput.value = "";
+    welcomeScreen.style.display = "block";
 }
+
+function setupQuickCards() {
+    const cards = document.querySelectorAll(".quick-card");
+    for (let i = 0; i < cards.length; i++) {
+        cards[i].addEventListener("click", function () {
+            txtUserInput.value = this.getAttribute("data-prompt");
+            btnSendMessageOnAction();
+        });
+    }
+}
+
+setupQuickCards();
 
 btnSend.addEventListener("click", btnSendMessageOnAction);
 txtUserInput.addEventListener("keydown", handleEnterKey);
