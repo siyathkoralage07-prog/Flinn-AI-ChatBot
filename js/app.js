@@ -7,6 +7,7 @@ function btnSendMessageOnAction() {
 
     txtUserInput.value = "";
     appendMessage(userInput, "user");
+    const chatId = saveMessageToHistory(userInput, "user", currentChatId);
 
     statusBadge.classList.add("thinking");
     statusText.textContent = "Thinking...";
@@ -46,6 +47,7 @@ function btnSendMessageOnAction() {
             }
             const replyText = result.candidates[0].content.parts[0].text;
             botBubble.innerHTML = DOMPurify.sanitize(marked.parse(replyText));
+            saveMessageToHistory(replyText, "bot", chatId);
             chatViewport.scrollTop = chatViewport.scrollHeight;
         })
         .catch(function (error) {
@@ -73,6 +75,11 @@ const txtUserInput = document.getElementById("txtUserInput");
 const btnSend = document.getElementById("btnSend");
 const btnNewChat = document.getElementById("btnNewChat");
 const welcomeScreen = document.getElementById("welcomeScreen");
+const chatHistoryList = document.getElementById("chatHistoryList");
+const chatHistoryStorageKey = "flinn_chat_history";
+let chatHistoryStorageWarning = null;
+let chatHistory = loadChatHistory();
+let currentChatId = null;
 
 /* =========================================================
    side-bar handling section
@@ -88,10 +95,10 @@ btnToggleSidebar.addEventListener("click", toggleSidebar);
    ========================================================= */
 function applySavedTheme() {
     const savedTheme = localStorage.getItem("flinn_theme");
-    if (savedTheme === "dark") {
-        document.body.classList.add("dark-mode");
-        themeIcon.className = "bi bi-moon-stars-fill";
-    }
+    if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+        themeIcon.className = "bi bi-sun-fill";
+}
 }
 
 function toggleTheme() {
@@ -160,6 +167,8 @@ function startNewChat() {
     messagesContainer.innerHTML = "";
     txtUserInput.value = "";
     welcomeScreen.style.display = "block";
+    currentChatId = null;
+    renderChatHistory();
 }
 
 function setupQuickCards() {
@@ -177,3 +186,141 @@ setupQuickCards();
 btnSend.addEventListener("click", btnSendMessageOnAction);
 txtUserInput.addEventListener("keydown", handleEnterKey);
 btnNewChat.addEventListener("click", startNewChat);
+
+
+/* =========================================================
+   runtime chat history management section
+   ========================================================= */
+function saveMessageToHistory(text, sender, chatId) {
+    if (!chatId) {
+        chatId = "chat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+        currentChatId = chatId;
+        const shortTitle = text.length > 28 ? text.substring(0, 28) + "..." : text;
+        chatHistory.unshift({
+            id: chatId,
+            title: shortTitle,
+            messages: []
+        });
+    }
+
+    const chat = chatHistory.find(function (item) {
+        return item.id === chatId;
+    });
+    if (!chat) return null;
+    chat.messages.push({ sender: sender, text: text });
+    persistChatHistory();
+    renderChatHistory();
+    return chatId;
+}
+
+function loadChatHistory() {
+    try {
+        const savedHistory = localStorage.getItem(chatHistoryStorageKey);
+        if (!savedHistory) return [];
+
+        const parsedHistory = JSON.parse(savedHistory);
+        const isValid = Array.isArray(parsedHistory) && parsedHistory.every(function (chat) {
+            return chat &&
+                typeof chat.id === "string" &&
+                typeof chat.title === "string" &&
+                Array.isArray(chat.messages) &&
+                chat.messages.every(function (message) {
+                    return message &&
+                        (message.sender === "user" || message.sender === "bot") &&
+                        typeof message.text === "string";
+                });
+        });
+        if (!isValid) throw new Error("Saved chat history has an invalid format.");
+        return parsedHistory;
+    } catch (error) {
+        console.error("Could not load saved chat history.", error);
+        chatHistoryStorageWarning = "Saved chats could not be loaded from this browser.";
+        return [];
+    }
+}
+
+function persistChatHistory() {
+    try {
+        localStorage.setItem(chatHistoryStorageKey, JSON.stringify(chatHistory));
+        chatHistoryStorageWarning = null;
+    } catch (error) {
+        console.error("Could not save chat history.", error);
+        chatHistoryStorageWarning = "Chat history could not be saved in this browser.";
+    }
+}
+
+function loadChatById(chatId) {
+    const chat = chatHistory.find(function (item) {
+        return item.id === chatId;
+    });
+    if (!chat) return;
+
+    currentChatId = chatId;
+    messagesContainer.innerHTML = "";
+    welcomeScreen.style.display = chat.messages.length ? "none" : "block";
+    chat.messages.forEach(function (message) {
+        appendMessage(message.text, message.sender);
+    });
+    renderChatHistory();
+}
+
+function deleteChatById(chatId) {
+    chatHistory = chatHistory.filter(function (chat) {
+        return chat.id !== chatId;
+    });
+    persistChatHistory();
+
+    if (currentChatId === chatId) {
+        startNewChat();
+    } else {
+        renderChatHistory();
+    }
+}
+
+function renderChatHistory() {
+    chatHistoryList.innerHTML = "";
+
+    if (chatHistoryStorageWarning) {
+        const warning = document.createElement("li");
+        warning.className = "empty-history history-warning nav-label";
+        warning.textContent = chatHistoryStorageWarning;
+        chatHistoryList.appendChild(warning);
+    }
+
+    if (chatHistory.length === 0) {
+        const emptyMessage = document.createElement("li");
+        emptyMessage.className = "empty-history nav-label";
+        emptyMessage.textContent = "No saved chats yet";
+        chatHistoryList.appendChild(emptyMessage);
+        return;
+    }
+
+    for (const chat of chatHistory) {
+        const li = document.createElement("li");
+        li.className = "chat-item" + (chat.id === currentChatId ? " active" : "");
+
+        const titleButton = document.createElement("button");
+        titleButton.type = "button";
+        titleButton.className = "chat-item-title nav-label";
+        titleButton.textContent = chat.title;
+        titleButton.onclick = function () {
+            loadChatById(chat.id);
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "delete-chat-btn nav-label";
+        delBtn.setAttribute("aria-label", "Delete " + chat.title);
+        delBtn.innerHTML = '<i class="bi bi-trash3"></i>';
+        delBtn.onclick = function (event) {
+            event.stopPropagation();
+            deleteChatById(chat.id);
+        };
+
+        li.appendChild(titleButton);
+        li.appendChild(delBtn);
+        chatHistoryList.appendChild(li);
+    }
+}
+
+renderChatHistory();
