@@ -1,205 +1,514 @@
 /* =========================================================
-   the initial reset of the page set to dark mode
+   base reset & iOS system typography
    ========================================================= */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
 body {
-    /* Blurred Wallpaper Underlay (Dark Emerald Mode) */
-body::before {
-    content: "";
-    position: fixed;
-    inset: -24px;
-    background-image: url("C:\\iCET\\IT\\JavaScript Task\\Flinn-AI-ChatBot\\assets\\bg-dark-1.jpg");
-    background-size: cover;
-    background-position: center;
-    filter: blur(18px) brightness(0.85);
-    z-index: -1;
-    transition: background-image 0.4s ease, filter 0.4s ease;
-}
-    background-color: #030806;
-    background-image:
-        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.35) 0%, transparent 38%),
-        radial-gradient(circle at 85% 24%, rgba(5, 150, 105, 0.25) 0%, transparent 42%),
-        radial-gradient(circle at 50% 88%, rgba(52, 211, 153, 0.25) 0%, transparent 45%);
-    color: #ecfdf5;
+    background-color: #030a07;
+    color: #f0fdf4;
     height: 100vh;
     overflow: hidden;
-    transition: background 0.4s ease, color 0.3s ease;
+    transition: color 0.35s ease;
 }
 
-.app-shell {
-    display: flex;
-    height: 100vh;
-    padding: 14px;
-    gap: 14px;
+body.light-mode {
+    color: #143610;
 }
 
 /* =========================================================
-   all the panels and pill set to a glass effect like the IOS 
+   full-bleed crisp wallpaper stage (swapped dynamically by js)
    ========================================================= */
-.glass-panel {
-    background: linear-gradient(145deg, rgba(24, 48, 38, 0.62), rgba(12, 26, 20, 0.52));
-    backdrop-filter: blur(26px) saturate(180%);
-    -webkit-backdrop-filter: blur(26px) saturate(180%);
-    border-top: 1px solid rgba(255, 255, 255, 0.24);
-    border-left: 1px solid rgba(255, 255, 255, 0.18);
-    border-right: 1px solid rgba(110, 231, 183, 0.12);
-    border-bottom: 1px solid rgba(110, 231, 183, 0.12);
-    border-radius: 26px;
+/* =========================================================
+   full-bleed crisp wallpaper stage (zero scale blur + anti-pixelation film)
+   ========================================================= */
+.wallpaper-stage {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: #04130d;
+    background-image: url("../assets/bg-dark-1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: -webkit-optimize-contrast;
+    transition: background-image 0.5s ease;
+}
+
+/* ultra-fine optical grain + edge vignette to hide low-res compression artifacts */
+.wallpaper-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, transparent 48%, rgba(2, 10, 6, 0.52) 100%),
+        repeating-radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px);
+    pointer-events: none;
+}
+
+body.light-mode .wallpaper-stage::after {
+    background:
+        radial-gradient(circle at center, transparent 52%, rgba(220, 245, 210, 0.45) 100%),
+        repeating-radial-gradient(circle at 20% 30%, rgba(20, 54, 16, 0.015) 0 1px, transparent 1px 3px);
+}
+
+/* =========================================================
+   flinn avatar adaptive colors (dark acid-lime vs light sun-jade)
+   ========================================================= */
+.flinn-stop-1 {
+    stop-color: #d9f99d;
+    transition: stop-color 0.4s ease;
+}
+
+.flinn-stop-2 {
+    stop-color: #4ade80;
+    transition: stop-color 0.4s ease;
+}
+
+body.light-mode .flinn-stop-1 {
+    stop-color: #bef264;
+}
+
+body.light-mode .flinn-stop-2 {
+    stop-color: #16a34a;
+}
+
+.flinn-avatar-mini {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(163, 230, 53, 0.7));
+    transition: filter 0.4s ease;
+}
+
+body.light-mode .flinn-avatar-mini {
+    filter: drop-shadow(0 2px 6px rgba(22, 163, 74, 0.45));
+}
+
+/* =========================================================
+   authentic iOS specular liquid glass surfaces
+   ========================================================= */
+.glass-surface {
+    background: rgba(14, 32, 24, 0.46);
+    backdrop-filter: blur(32px) saturate(190%);
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    transition: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .glass-pill {
-    background: linear-gradient(145deg, rgba(24, 48, 38, 0.68), rgba(12, 26, 20, 0.56));
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    border-left: 1px solid rgba(255, 255, 255, 0.2);
-    border-right: 1px solid rgba(110, 231, 183, 0.14);
-    border-bottom: 1px solid rgba(110, 231, 183, 0.14);
-    border-radius: 999px;
+    background: rgba(12, 28, 21, 0.55);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    transition: all 0.3s ease;
+        0 10px 28px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.36);
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+body.light-mode .glass-surface {
+    background: rgba(255, 255, 255, 0.54);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow:
+        0 18px 40px rgba(34, 90, 20, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.96);
+}
+
+body.light-mode .glass-pill {
+    background: rgba(255, 255, 255, 0.64);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+        0 8px 24px rgba(34, 90, 20, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.96);
 }
 
 /* =========================================================
-  side bar and side panel, folding button, new_chat button
+   main viewport & Dynamic Island top bar
    ========================================================= */
-.sidebar {
-    width: 268px;
+.ios-viewport {
+    height: 100vh;
     display: flex;
     flex-direction: column;
-    padding: 14px;
-    gap: 14px;
-    flex-shrink: 0;
-    overflow: hidden;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 14px 18px 16px;
 }
 
-.sidebar.collapsed {
-    width: 72px;
+.ios-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 10;
 }
 
-.sidebar.collapsed .nav-label {
-    display: none;
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.sidebar.collapsed .chat-history {
-    display: none;
-}
-
-.sidebar.collapsed .sidebar-top {
-    flex-direction: column;
-}
-
-.sidebar.collapsed .new-chat-btn {
-    width: 42px;
-    flex: none;
-    gap: 0;
-}
-
-.sidebar-top {
+.ios-pill-btn {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
     display: flex;
     align-items: center;
     gap: 8px;
+    cursor: pointer;
 }
 
-.icon-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    border: 1px solid rgba(110, 231, 183, 0.18);
-    background: rgba(255, 255, 255, 0.05);
-    color: #ecfdf5;
-    cursor: pointer;
+.ios-pill-btn:active,
+.ios-circle-btn:active {
+    transform: scale(0.93);
+}
+
+.pill-count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(163, 230, 53, 0.22);
+    color: #bef264;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+body.light-mode .pill-count {
+    background: rgba(101, 163, 13, 0.18);
+    color: #3f6212;
+}
+
+.ios-circle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: inherit;
+    font-size: 0.95rem;
     display: grid;
     place-items: center;
-    flex-shrink: 0;
-    transition: background 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
 }
 
-.icon-btn:hover {
-    background: rgba(52, 211, 153, 0.18);
-    transform: scale(1.04);
-}
-
-.new-chat-btn {
-    flex: 1;
+/* Dynamic Island center pill */
+.dynamic-island {
     height: 42px;
-    border-radius: 14px;
-    border: none;
-    background: linear-gradient(135deg, #34d399, #10b981);
-    color: #032215;
-    font-weight: 600;
-    font-size: 0.92rem;
+    padding: 0 14px 0 12px;
+    border-radius: 999px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    cursor: pointer;
-    box-shadow:
-        0 6px 18px rgba(16, 185, 129, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    transition: transform 0.2s ease, filter 0.2s ease;
+    gap: 9px;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.new-chat-btn:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
+.dynamic-island.thinking {
+    padding: 0 20px 0 14px;
+    border-color: rgba(163, 230, 53, 0.5);
 }
 
-.chat-history {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 8px 2px 2px;
-    border-top: 1px solid rgba(110, 231, 183, 0.14);
+.island-name {
+    font-weight: 700;
+    font-size: 0.94rem;
+    letter-spacing: -0.01em;
 }
 
-.history-heading {
-    padding: 6px 8px 10px;
-    color: rgba(236, 253, 245, 0.56);
-    font-size: 0.72rem;
+.island-divider {
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+body.light-mode .island-divider {
+    background: rgba(20, 54, 16, 0.16);
+}
+
+/* glossy status pill inside Dynamic Island (inspired by your status pills ref) */
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    background: linear-gradient(135deg, rgba(163, 230, 53, 0.22), rgba(16, 185, 129, 0.14));
+    border: 1px solid rgba(163, 230, 53, 0.35);
+    color: #d9f99d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: all 0.35s ease;
+}
+
+body.light-mode .status-chip {
+    background: linear-gradient(135deg, rgba(163, 230, 53, 0.36), rgba(132, 204, 22, 0.22));
+    border-color: rgba(101, 163, 13, 0.35);
+    color: #365314;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a3e635;
+    box-shadow: 0 0 8px #a3e635;
+}
+
+body.light-mode .status-dot {
+    background: #4d7c0f;
+    box-shadow: 0 0 6px rgba(77, 124, 15, 0.5);
+}
+
+.dynamic-island.thinking .status-dot {
+    animation: islandPulse 0.75s infinite alternate;
+}
+
+@keyframes islandPulse {
+    from { transform: scale(0.8); opacity: 0.45; }
+    to { transform: scale(1.4); opacity: 1; }
+}
+
+/* =========================================================
+   exact Liquid Glass refracting lens theme toggle switch
+   ========================================================= */
+.liquid-theme-switch {
+    position: relative;
+    width: 76px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* inner colored pill track (dark green in dark mode, light green in light mode) */
+.switch-track {
+    position: relative;
+    width: 66px;
+    height: 28px;
+    margin: 0 auto;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #15803d, #064e3b);
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.45),
+        0 2px 8px rgba(0, 0, 0, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 9px;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+body.light-mode .switch-track {
+    background: linear-gradient(135deg, #bef264, #84cc16);
+    box-shadow:
+        inset 0 2px 5px rgba(63, 98, 18, 0.25),
+        0 2px 8px rgba(132, 204, 22, 0.3);
+}
+
+.track-arrow {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.7);
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+body.light-mode .track-arrow {
+    color: rgba(20, 54, 16, 0.65);
+}
+
+.track-arrow-right {
+    opacity: 0;
+}
+
+body.light-mode .track-arrow-right {
+    opacity: 1;
+}
+
+body.light-mode .track-arrow-left {
+    opacity: 0;
+}
+
+/* oversized refracting glass droplet lens thumb */
+.switch-lens {
+    position: absolute;
+    top: 0;
+    left: 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.1) 58%, rgba(255, 255, 255, 0.24) 100%);
+    backdrop-filter: blur(8px) saturate(180%);
+    -webkit-backdrop-filter: blur(8px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.42),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+body.light-mode .switch-lens {
+    left: 0;
+    box-shadow:
+        0 6px 16px rgba(77, 124, 15, 0.28),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(101, 163, 13, 0.2);
+}
+
+/* refracted color glow inside the glass lens */
+.lens-glow {
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(22, 163, 74, 0.8) 0%, rgba(6, 78, 59, 0.45) 70%, transparent 100%);
+    filter: blur(2px);
+    transition: background 0.4s ease;
+}
+
+body.light-mode .lens-glow {
+    background: radial-gradient(circle, rgba(217, 249, 157, 0.92) 0%, rgba(163, 230, 53, 0.5) 70%, transparent 100%);
+}
+
+.lens-icon {
+    position: relative;
+    z-index: 2;
+    font-size: 0.95rem;
+    color: #d1fae5;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
+    transition: color 0.35s ease, transform 0.4s ease;
+}
+
+body.light-mode .lens-icon {
+    color: #14532d;
+    transform: rotate(90deg);
+}
+
+/* =========================================================
+   iOS slide-over glass sheet
+   ========================================================= */
+.sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+    transition: opacity 0.3s ease;
+}
+
+.sheet-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.ios-sheet {
+    position: fixed;
+    top: 14px;
+    bottom: 14px;
+    left: 14px;
+    width: 300px;
+    max-width: calc(100vw - 28px);
+    border-radius: 30px;
+    padding: 12px 16px 18px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-115%);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ios-sheet.open {
+    transform: translateX(0);
+}
+
+.sheet-grabber {
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    margin: 0 auto 12px;
+}
+
+body.light-mode .sheet-grabber {
+    background: rgba(20, 54, 16, 0.2);
+}
+
+.sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.light-mode .sheet-header {
+    border-bottom-color: rgba(20, 54, 16, 0.1);
+}
+
+.sheet-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.sheet-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.sheet-actions .ios-circle-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+body.light-mode .sheet-actions .ios-circle-btn {
+    background: rgba(20, 54, 16, 0.07);
 }
 
 .chat-history-list {
+    list-style: none;
+    margin-top: 12px;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    list-style: none;
+    gap: 6px;
 }
 
 .chat-item {
     display: flex;
     align-items: center;
-    gap: 4px;
-    min-width: 0;
-    padding: 3px 5px;
-    border-radius: 12px;
+    padding: 4px 6px;
+    border-radius: 14px;
     transition: background 0.2s ease;
 }
 
 .chat-item:hover,
 .chat-item.active {
-    background: rgba(52, 211, 153, 0.12);
+    background: rgba(163, 230, 53, 0.16);
 }
 
 .chat-item-title,
 .delete-chat-btn {
-    border: 0;
+    border: none;
     background: transparent;
     color: inherit;
     cursor: pointer;
@@ -207,154 +516,127 @@ body::before {
 
 .chat-item-title {
     flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    padding: 7px 5px;
-    font-size: 0.84rem;
     text-align: left;
-    text-overflow: ellipsis;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 8px 6px;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .delete-chat-btn {
-    flex-shrink: 0;
-    padding: 7px;
-    border-radius: 8px;
-    color: rgba(236, 253, 245, 0.58);
+    padding: 6px 8px;
+    border-radius: 10px;
+    opacity: 0.6;
 }
 
 .delete-chat-btn:hover {
-    background: rgba(248, 113, 113, 0.14);
-    color: #fca5a5;
+    opacity: 1;
+    color: #f87171;
 }
 
 .empty-history {
-    padding: 7px 8px;
-    color: rgba(236, 253, 245, 0.5);
-    font-size: 0.8rem;
-    line-height: 1.4;
-}
-
-.history-warning {
-    color: #fca5a5;
-}
-
-/* =========================================================
-   top_bar: including the svg and the theme toggle button, status badge, the chat area and the input area
-   ========================================================= */
-.main-area {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 4px 10px 10px;
-}
-
-.brand-pill {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 14px;
-}
-
-.flinn-svg-sm {
-    width: 24px;
-    height: 24px;
-    color: #4ade80;
-    filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.65));
-}
-
-.brand-title {
-    font-weight: 700;
-    font-size: 0.98rem;
-    letter-spacing: -0.01em;
-}
-
-.status-badge {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.76rem;
-    font-weight: 500;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, 0.16);
-    border: 1px solid rgba(52, 211, 153, 0.28);
-    color: #6ee7b7;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 8px #4ade80;
-}
-
-.status-badge.thinking .status-dot {
-    animation: pulseDot 0.9s infinite alternate;
-}
-
-@keyframes pulseDot {
-    from { opacity: 0.35; transform: scale(0.8); }
-    to { opacity: 1; transform: scale(1.35); }
-}
-
-.theme-toggle {
-    width: 66px;
-    height: 36px;
-    padding: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-}
-
-.toggle-thumb {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #34d399, #10b981);
-    color: #032215;
-    display: grid;
-    place-items: center;
+    padding: 14px 6px;
     font-size: 0.85rem;
-    box-shadow:
-        0 3px 10px rgba(16, 185, 129, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0.6;
 }
 
 /* =========================================================
-   the chat bubble area(viewport), the copy chat button  and low-key chat bubble animation 
+   chat scroll stage & Flinn spirit hero centerpiece
    ========================================================= */
-.chat-viewport {
+.chat-scroll-area {
     flex: 1;
     overflow-y: auto;
-    padding: 20px;
+    padding: 22px 6px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    scrollbar-width: none;
 }
 
+.chat-scroll-area::-webkit-scrollbar {
+    display: none;
+}
+
+.empty-state {
+    margin: auto;
+    text-align: center;
+    max-width: 420px;
+    padding: 20px;
+    animation: iosFadeUp 0.45s ease;
+}
+
+.flinn-hero-stage {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+}
+
+.flinn-aura {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(163, 230, 53, 0.45) 0%, rgba(74, 222, 128, 0.12) 55%, transparent 75%);
+    filter: blur(10px);
+    animation: flinnFloat 4s ease-in-out infinite;
+    transition: background 0.4s ease;
+}
+
+body.light-mode .flinn-aura {
+    background: radial-gradient(circle, rgba(190, 242, 100, 0.75) 0%, rgba(132, 204, 22, 0.25) 58%, transparent 75%);
+}
+
+.flinn-avatar-hero {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    filter: drop-shadow(0 12px 24px rgba(132, 204, 22, 0.45));
+    animation: flinnFloat 4s ease-in-out infinite;
+    transition: filter 0.4s ease;
+}
+
+body.light-mode .flinn-avatar-hero {
+    filter: drop-shadow(0 12px 22px rgba(77, 124, 15, 0.35));
+}
+
+@keyframes flinnFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.hero-greeting {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+}
+
+.hero-caption {
+    font-size: 0.96rem;
+    opacity: 0.78;
+    line-height: 1.45;
+}
+
+/* =========================================================
+   iOS iMessage-style liquid glass bubbles
+   ========================================================= */
 .messages-container {
     width: 100%;
-    max-width: 760px;
+    max-width: 740px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
 .msg-row {
     display: flex;
     flex-direction: column;
-    max-width: 80%;
-    animation: fadeSlideUp 0.28s ease;
+    max-width: 78%;
+    animation: iosFadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .msg-row.user {
@@ -366,32 +648,46 @@ body::before {
 }
 
 .msg-bubble {
-    padding: 13px 18px;
+    padding: 12px 17px;
     border-radius: 22px;
-    line-height: 1.55;
     font-size: 0.95rem;
+    line-height: 1.5;
+    word-wrap: break-word;
 }
 
 .msg-row.user .msg-bubble {
-    background: linear-gradient(135deg, #34d399 0%, #059669 100%);
-    color: #022c22;
+    background: linear-gradient(145deg, #a3e635 0%, #22c55e 100%);
+    color: #052e16;
     font-weight: 500;
     border-bottom-right-radius: 6px;
     box-shadow:
-        0 8px 20px rgba(16, 185, 129, 0.35),
-        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        0 8px 22px rgba(101, 163, 13, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+body.light-mode .msg-row.user .msg-bubble {
+    background: linear-gradient(145deg, #bef264 0%, #65a30d 100%);
+    color: #143610;
 }
 
 .msg-row.bot .msg-bubble {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(16, 185, 129, 0.06));
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    border-top: 1px solid rgba(255, 255, 255, 0.26);
-    border-left: 1px solid rgba(255, 255, 255, 0.2);
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(14, 32, 24, 0.54);
+    backdrop-filter: blur(28px) saturate(185%);
+    -webkit-backdrop-filter: blur(28px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-bottom-left-radius: 6px;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.32);
+    transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+body.light-mode .msg-row.bot .msg-bubble {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    color: #143610;
+    box-shadow: 0 8px 22px rgba(34, 90, 20, 0.08);
 }
 
 .msg-bubble p {
@@ -403,284 +699,170 @@ body::before {
 }
 
 .msg-bubble pre {
-    background: rgba(0, 0, 0, 0.45);
-    padding: 10px 12px;
-    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.48);
+    color: #ecfccb;
+    padding: 10px 13px;
+    border-radius: 14px;
     overflow-x: auto;
     margin: 8px 0;
+    font-size: 0.86rem;
+}
+
+body.light-mode .msg-bubble pre {
+    background: rgba(20, 54, 16, 0.88);
+    color: #f7fee7;
+}
+
+.msg-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    padding: 0 6px;
+    font-size: 0.72rem;
+    opacity: 0.65;
+}
+
+.msg-row.user .msg-meta-row {
+    justify-content: flex-end;
 }
 
 .copy-btn {
-    align-self: flex-start;
-    margin-top: 5px;
-    margin-left: 6px;
-    background: transparent;
     border: none;
-    color: rgba(240, 253, 244, 0.6);
-    font-size: 0.76rem;
+    background: transparent;
+    color: inherit;
+    font-size: 0.72rem;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 5px;
-    transition: color 0.2s ease;
+    gap: 4px;
 }
 
 .copy-btn:hover {
-    color: #4ade80;
+    opacity: 1;
+    color: #a3e635;
 }
 
-@keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+body.light-mode .copy-btn:hover {
+    color: #4d7c0f;
 }
 
-.welcome-screen {
-    margin: auto;
-    max-width: 680px;
-    width: 100%;
-    text-align: center;
-    animation: fadeSlideUp 0.4s ease;
-}
-
-.flinn-hero-glow {
-    width: 78px;
-    height: 78px;
-    margin: 0 auto 16px;
-    border-radius: 24px;
-    background: linear-gradient(145deg, rgba(24, 48, 38, 0.72), rgba(12, 26, 20, 0.58));
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    border-left: 1px solid rgba(255, 255, 255, 0.2);
-    border-right: 1px solid rgba(110, 231, 183, 0.14);
-    border-bottom: 1px solid rgba(110, 231, 183, 0.14);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.28);
-}
-
-.flinn-svg-lg {
-    width: 48px;
-    height: 48px;
-    color: #4ade80;
-    filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.6));
-}
-
-.welcome-title {
-    font-size: 1.85rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 6px;
-}
-
-.welcome-sub {
-    color: rgba(236, 253, 245, 0.65);
-    margin-bottom: 26px;
-    font-size: 0.95rem;
-}
-
-.quick-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    text-align: left;
-}
-
-.quick-card {
-    padding: 14px 16px;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #ecfdf5;
-    cursor: pointer;
-}
-
-.quick-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(52, 211, 153, 0.45);
-}
-
-.quick-card i {
-    font-size: 1.25rem;
-    color: #4ade80;
-}
-
-.quick-card strong {
-    display: block;
-    font-size: 0.92rem;
-    margin-bottom: 2px;
-}
-
-.quick-card span {
-    font-size: 0.78rem;
-    color: rgba(236, 253, 245, 0.6);
+@keyframes iosFadeUp {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* =========================================================
-   input dock: textfield, send button
+   bottom iOS capsule dock & glossy tinted suggestion pills
    ========================================================= */
-.input-dock-wrapper {
-    padding: 8px 20px 12px;
+.ios-dock-area {
+    width: 100%;
+    max-width: 740px;
+    margin: 0 auto;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.input-dock {
-    width: 100%;
-    max-width: 760px;
+.quick-pills-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+}
+
+.quick-pills-row::-webkit-scrollbar {
+    display: none;
+}
+
+.suggestion-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.suggestion-pill:hover {
+    transform: translateY(-1px);
+    border-color: rgba(163, 230, 53, 0.55);
+}
+
+.pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.dot-cyan { background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+.dot-lime { background: #a3e635; box-shadow: 0 0 6px #a3e635; }
+.dot-amber { background: #fbbf24; box-shadow: 0 0 6px #fbbf24; }
+.dot-violet { background: #c084fc; box-shadow: 0 0 6px #c084fc; }
+
+.ios-composer {
     display: flex;
     align-items: flex-end;
     gap: 10px;
-    padding: 10px 14px 10px 18px;
-    border-radius: 28px;
+    padding: 8px 10px;
+    border-radius: 30px;
 }
 
-.input-dock textarea {
+.composer-plus-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: inherit;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+body.light-mode .composer-plus-btn {
+    background: rgba(20, 54, 16, 0.08);
+}
+
+.ios-composer textarea {
     flex: 1;
     background: transparent;
     border: none;
     outline: none;
-    color: #ecfdf5;
+    color: inherit;
     font-size: 0.96rem;
+    line-height: 1.4;
+    padding: 7px 2px;
     resize: none;
-    line-height: 1.45;
-    padding: 5px 0;
+    max-height: 130px;
 }
 
-.input-dock textarea::placeholder {
-    color: rgba(236, 253, 245, 0.45);
+.ios-composer textarea::placeholder {
+    opacity: 0.5;
+    color: inherit;
 }
 
-.send-btn {
-    width: 38px;
-    height: 38px;
+.ios-send-btn {
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     border: none;
-    background: linear-gradient(135deg, #34d399, #10b981);
-    color: #032215;
-    font-size: 1.1rem;
-    cursor: pointer;
+    background: linear-gradient(135deg, #bef264, #22c55e);
+    color: #052e16;
+    font-size: 1rem;
+    font-weight: 700;
     display: grid;
     place-items: center;
+    cursor: pointer;
     flex-shrink: 0;
     box-shadow:
-        0 4px 14px rgba(16, 185, 129, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    transition: transform 0.2s ease;
-}
-
-.send-btn:hover {
-    transform: scale(1.07);
-}
-
-/* =========================================================
-   theme switches to light mode...
-   ========================================================= */
-body.light-mode {
-    background-color: #eefaf3;
-    background-image:
-        radial-gradient(circle at 85% 15%, rgba(110, 231, 183, 0.55) 0%, transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(167, 243, 208, 0.6) 0%, transparent 50%),
-        linear-gradient(160deg, #e8faf2 0%, #f5fcf9 100%);
-    color: #064e3b;
-}
-
-body.light-mode .glass-panel,
-body.light-mode .glass-pill {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(236, 253, 245, 0.68));
-    border: 1px solid rgba(16, 185, 129, 0.24);
-    box-shadow:
-        0 14px 32px rgba(6, 78, 59, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-body.light-mode .icon-btn,
-body.light-mode .input-dock textarea {
-    color: #064e3b;
-}
-
-body.light-mode .input-dock textarea::placeholder {
-    color: rgba(6, 78, 59, 0.45);
-}
-
-body.light-mode .new-chat-btn,
-body.light-mode .send-btn,
-body.light-mode .toggle-thumb {
-    background: linear-gradient(135deg, #6ee7b7, #34d399);
-    color: #064e3b;
-}
-
-body.light-mode .history-heading,
-body.light-mode .empty-history,
-body.light-mode .delete-chat-btn {
-    color: rgba(6, 78, 59, 0.6);
-}
-
-body.light-mode .chat-item:hover,
-body.light-mode .chat-item.active {
-    background: rgba(16, 185, 129, 0.12);
-}
-
-body.light-mode .history-warning {
-    color: #b91c1c;
-}
-
-body.light-mode .flinn-svg-sm {
-    color: #16a34a;
-    filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.35));
-}
-
-body.light-mode .status-badge {
-    background: rgba(52, 211, 153, 0.22);
-    border-color: rgba(16, 185, 129, 0.3);
-    color: #065f46;
-}
-
-body.light-mode .status-dot {
-    background: #16a34a;
-    box-shadow: 0 0 6px #16a34a;
-}
-
-body.light-mode .toggle-thumb {
-    transform: translateX(30px);
-}
-
-body.light-mode .msg-row.user .msg-bubble {
-    background: linear-gradient(135deg, #6ee7b7, #22c55e);
-    color: #052e16;
-}
-
-body.light-mode .msg-row.bot .msg-bubble {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(236, 253, 245, 0.65));
-    border-color: rgba(255, 255, 255, 0.95);
-    color: #052e16;
-    box-shadow: 0 8px 22px rgba(6, 78, 59, 0.08);
-}
-
-body.light-mode .copy-btn {
-    color: rgba(5, 46, 22, 0.6);
-}
-
-body.light-mode .flinn-hero-glow {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(236, 253, 245, 0.7));
-    border-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.18);
-}
-
-body.light-mode .flinn-svg-lg,
-body.light-mode .quick-card i {
-    color: #16a34a;
-}
-
-body.light-mode .welcome-sub,
-body.light-mode .quick-card span {
-    color: rgba(6, 78, 59, 0.65);
-}
-
-body.light-mode .quick-card {
-    color: #064e3b;
-}
-
-body.light-mode::before {
-    background-image: url("C:\\iCET\\IT\\JavaScript Task\\Flinn-AI-ChatBot\\assets\\bg-light.jpg");
-    filter: blur(18px) brightness(1.02);
+        0 4px 14px rgba(101, 163, 13, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.7);
 }

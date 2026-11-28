@@ -9,103 +9,130 @@
 </head>
 <body>
 
-    <div class="app-shell">
-        <aside class="sidebar glass-panel" id="sidebar">
-            <div class="sidebar-top">
-                <button class="icon-btn" id="btnToggleSidebar" title="Toggle Sidebar">
-                    <i class="bi bi-layout-sidebar"></i>
+    <div class="wallpaper-stage" id="wallpaperStage" aria-hidden="true"></div>
+
+    <!-- iOS slide-over history sheet + backdrop -->
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <aside class="ios-sheet glass-surface" id="historySheet" aria-label="Chat history">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+            <span class="sheet-title">Threads</span>
+            <div class="sheet-actions">
+                <button class="ios-circle-btn" id="btnNewChat" title="New Thread">
+                    <i class="bi bi-square-pencil"></i>
                 </button>
-                <button class="new-chat-btn" id="btnNewChat">
-                    <i class="bi bi-plus-lg"></i>
-                    <span class="nav-label">New Chat</span>
+                <button class="ios-circle-btn" id="btnCloseSheet" title="Close">
+                    <i class="bi bi-x-lg"></i>
                 </button>
             </div>
-            <section class="chat-history" aria-label="Chat history">
-                <h2 class="history-heading nav-label">Recent chats</h2>
-                <ul class="chat-history-list" id="chatHistoryList"></ul>
-            </section>
-        </aside>
+        </div>
+        <ul class="chat-history-list" id="chatHistoryList"></ul>
+    </aside>
 
-        <main class="main-area">
-            <header class="topbar">
-                <div class="brand-pill glass-pill">
-                    <svg class="flinn-svg-sm" viewBox="0 0 64 64" fill="none">
-                        <path d="M32 10C19.85 10 10 19.85 10 32V49C10 52.5 14 54.5 16.8 52.3L22 48.2C24.5 46.2 28 46.2 30.5 48.2L32 49.4L33.5 48.2C36 46.2 39.5 46.2 42 48.2L47.2 52.3C50 54.5 54 52.5 54 49V32C54 19.85 44.15 10 32 10Z" fill="currentColor"/>
-                        <circle cx="25" cy="30" r="3" fill="#0d1410"/>
-                        <circle cx="39" cy="30" r="3" fill="#0d1410"/>
-                        <path d="M28 36C29.5 38 34.5 38 36 36" stroke="#0d1410" stroke-width="2.5" stroke-linecap="round"/>
-                    </svg>
-                    <span class="brand-title">Flinn</span>
-                    <span class="status-badge" id="statusBadge">
-                        <span class="status-dot"></span>
-                        <span id="statusText">Ready</span>
+    <div class="ios-viewport">
+        <!-- floating Dynamic Island top bar -->
+        <header class="ios-topbar">
+            <button class="ios-pill-btn glass-pill" id="btnOpenSheet" title="Threads">
+                <i class="bi bi-chat-left-text"></i>
+                <span class="pill-count" id="threadCount">0</span>
+            </button>
+
+            <!-- Dynamic Island with Flinn's actual spirit avatar -->
+            <div class="dynamic-island glass-pill" id="dynamicIsland">
+                <svg class="flinn-avatar-mini" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                        <linearGradient id="flinnGradMini" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" class="flinn-stop-1"/>
+                            <stop offset="100%" class="flinn-stop-2"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M16 28C16 17.5 23.2 10 32 10C40.8 10 48 17.5 48 28V46C48 50.5 43.2 53 39.5 50.5C36.8 48.7 33.5 47.5 30 49.5C25.5 52 16 52.5 16 45.5V28Z" fill="url(#flinnGradMini)"/>
+                    <path d="M16 45.5C16 41.5 23 41.5 27.5 45.5C24.5 50.5 16 51.5 16 45.5Z" fill="#062814" fill-opacity="0.45"/>
+                    <circle cx="27.5" cy="26.5" r="2.5" fill="#071a0e"/>
+                    <circle cx="36.5" cy="26.5" r="2.5" fill="#071a0e"/>
+                    <path d="M30 30.5C31 32 33 32 34 30.5" stroke="#071a0e" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="island-name">Flinn</span>
+                <span class="island-divider"></span>
+                <span class="status-chip" id="statusChip">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Online</span>
+                </span>
+            </div>
+
+            <!-- wallpaper cycle button + exact Liquid Glass theme switch -->
+            <div class="top-controls">
+                <button class="ios-circle-btn glass-pill" id="btnWallpaperToggle" title="Cycle Wallpaper">
+                    <i class="bi bi-layers"></i>
+                </button>
+
+                <button class="liquid-theme-switch" id="btnThemeToggle" role="switch" aria-checked="false" title="Switch Light / Dark Mode">
+                    <span class="switch-track">
+                        <i class="bi bi-chevron-right track-arrow track-arrow-right"></i>
+                        <i class="bi bi-chevron-left track-arrow track-arrow-left"></i>
                     </span>
-                </div>
-
-                <button class="theme-toggle glass-pill" id="btnThemeToggle" title="Switch Theme">
-                    <span class="toggle-thumb">
-                        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                    <span class="switch-lens">
+                        <span class="lens-glow"></span>
+                        <i class="bi bi-moon-stars-fill lens-icon" id="themeIcon"></i>
                     </span>
                 </button>
-            </header>
-            <section class="chat-viewport" id="chatViewport">
-                <div class="welcome-screen" id="welcomeScreen">
-                    <div class="flinn-hero-glow">
-                        <svg class="flinn-svg-lg" viewBox="0 0 64 64" fill="none">
-                            <path d="M32 10C19.85 10 10 19.85 10 32V49C10 52.5 14 54.5 16.8 52.3L22 48.2C24.5 46.2 28 46.2 30.5 48.2L32 49.4L33.5 48.2C36 46.2 39.5 46.2 42 48.2L47.2 52.3C50 54.5 54 52.5 54 49V32C54 19.85 44.15 10 32 10Z" fill="currentColor"/>
-                            <circle cx="25" cy="30" r="3" fill="#0d1410"/>
-                            <circle cx="39" cy="30" r="3" fill="#0d1410"/>
-                            <path d="M28 36C29.5 38 34.5 38 36 36" stroke="#0d1410" stroke-width="2.5" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h1 class="welcome-title">How can I help you today?</h1>
-                    <p class="welcome-sub">Ask Flinn anything—code debugging, study notes, or quick ideas.</p>
+            </div>
+        </header>
 
-                    <div class="quick-grid">
-                        <button class="quick-card glass-panel" data-prompt="Explain JavaScript fetch() and .then() simply.">
-                            <i class="bi bi-code-slash"></i>
-                            <div>
-                                <strong>Explain fetch()</strong>
-                                <span>Simple .then() API breakdown</span>
-                            </div>
-                        </button>
-                        <button class="quick-card glass-panel" data-prompt="Give me 5 quick tips for preparing for a coding viva.">
-                            <i class="bi bi-lightning-charge"></i>
-                            <div>
-                                <strong>Viva Prep Tips</strong>
-                                <span>5 fast ways to ace a code review</span>
-                            </div>
-                        </button>
-                        <button class="quick-card glass-panel" data-prompt="Summarize the difference between localStorage and sessionStorage.">
-                            <i class="bi bi-database"></i>
-                            <div>
-                                <strong>Browser Storage</strong>
-                                <span>localStorage vs sessionStorage</span>
-                            </div>
-                        </button>
-                        <button class="quick-card glass-panel" data-prompt="Brainstorm 3 clean UI touches for a student portfolio website.">
-                            <i class="bi bi-stars"></i>
-                            <div>
-                                <strong>Brainstorm Ideas</strong>
-                                <span>Clean UI touches for portfolios</span>
-                            </div>
-                        </button>
-                    </div>
+        <!-- chat stage -->
+        <main class="chat-scroll-area" id="chatViewport">
+            <div class="empty-state" id="welcomeScreen">
+                <div class="flinn-hero-stage">
+                    <div class="flinn-aura"></div>
+                    <svg class="flinn-avatar-hero" viewBox="0 0 64 64" fill="none">
+                        <defs>
+                            <linearGradient id="flinnGradHero" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" class="flinn-stop-1"/>
+                                <stop offset="100%" class="flinn-stop-2"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M16 28C16 17.5 23.2 10 32 10C40.8 10 48 17.5 48 28V46C48 50.5 43.2 53 39.5 50.5C36.8 48.7 33.5 47.5 30 49.5C25.5 52 16 52.5 16 45.5V28Z" fill="url(#flinnGradHero)"/>
+                        <path d="M16 45.5C16 41.5 23 41.5 27.5 45.5C24.5 50.5 16 51.5 16 45.5Z" fill="#062814" fill-opacity="0.45"/>
+                        <circle cx="27.5" cy="26.5" r="2.5" fill="#071a0e"/>
+                        <circle cx="36.5" cy="26.5" r="2.5" fill="#071a0e"/>
+                        <path d="M30 30.5C31 32 33 32 34 30.5" stroke="#071a0e" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
                 </div>
-                <div class="messages-container" id="messagesContainer"></div>
-            </section>
+                <h1 class="hero-greeting">Hey, I’m Flinn.</h1>
+                <p class="hero-caption">Say whatever’s on your mind—code, quick notes, or late-night ideas.</p>
+            </div>
 
-            <footer class="input-dock-wrapper">
-                <div class="input-dock glass-panel">
-                    <textarea id="txtUserInput" rows="1" placeholder="Ask Flinn..."></textarea>
-                    <button class="send-btn" id="btnSend" title="Send Message">
-                        <i class="bi bi-arrow-up"></i>
-                    </button>
-                </div>
-            </footer>
+            <div class="messages-container" id="messagesContainer"></div>
         </main>
-    </div>
 
+        <!-- floating iOS Spotlight-style input dock -->
+        <footer class="ios-dock-area">
+            <div class="quick-pills-row" id="quickPillsRow">
+                <button class="suggestion-pill glass-pill" data-prompt="Debug a tricky JavaScript snippet with me.">
+                    <span class="pill-dot dot-cyan"></span> Debug JS
+                </button>
+                <button class="suggestion-pill glass-pill" data-prompt="Explain fetch() and .then() in 3 crisp sentences.">
+                    <span class="pill-dot dot-lime"></span> Explain fetch()
+                </button>
+                <button class="suggestion-pill glass-pill" data-prompt="Quiz me with 3 fast viva questions on web APIs.">
+                    <span class="pill-dot dot-amber"></span> Viva quiz
+                </button>
+                <button class="suggestion-pill glass-pill" data-prompt="Give me a clean UI polish tip.">
+                    <span class="pill-dot dot-violet"></span> UI polish tip
+                </button>
+            </div>
+
+            <div class="ios-composer glass-surface">
+                <button class="composer-plus-btn" id="btnQuickNew" title="New Thread">
+                    <i class="bi bi-plus-lg"></i>
+                </button>
+                <textarea id="txtUserInput" rows="1" placeholder="Message Flinn"></textarea>
+                <button class="ios-send-btn" id="btnSend" title="Send">
+                    <i class="bi bi-arrow-up"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/marked@4.0.10/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js"></script>
